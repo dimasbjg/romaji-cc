@@ -12,7 +12,7 @@
     "watch": "node build.mjs --watch",
     "pretest": "node scripts/check-node-version.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencies": {
     "kuromoji": "^0.1.2",

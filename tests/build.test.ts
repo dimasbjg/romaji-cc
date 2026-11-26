@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 
 function readBuiltManifest() {
@@ -46,7 +46,19 @@ describe("npm run build", () => {
     expect(existsSync("dist/stale.txt")).toBe(false);
   });
 
-  it("passes the type check", () => {
-    expect(() => execFileSync("npx", ["tsc", "--noEmit"], { stdio: "pipe" })).not.toThrow();
+  it.each(["tsconfig.json", "tsconfig.node.json"])("passes the type check with %s", (config) => {
+    const tsc = "node_modules/typescript/bin/tsc";
+    expect(() => execFileSync(process.execPath, [tsc, "--noEmit", "-p", config], { stdio: "pipe" })).not.toThrow();
+  });
+
+  it("keeps Node globals out of browser code", () => {
+    const tsc = "node_modules/typescript/bin/tsc";
+    const probe = "src/node-globals-probe.ts";
+    writeFileSync(probe, "export const leaked = process.env;\n");
+    try {
+      expect(() => execFileSync(process.execPath, [tsc, "--noEmit", "-p", "tsconfig.json"], { stdio: "pipe" })).toThrow();
+    } finally {
+      rmSync(probe);
+    }
   });
 });
