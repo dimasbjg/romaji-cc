@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Romaji Captions",
+  "version": "0.1.0",
+  "description": "Shows romaji under YouTube's Japanese captions.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dict/*.dat.gz"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ]
+}
