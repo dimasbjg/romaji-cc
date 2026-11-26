@@ -194,6 +194,16 @@ own page). Our script stays in the main tab and keeps watching the same element.
 - **To check:** that the observer survives the move, and that content scripts can read
   `documentPictureInPicture.window`.
 
+## Logging (decided)
+
+The owner asked for a tag on our console messages, so they're easy to find among YouTube's.
+
+- Every message starts with `[Romaji Captions]`.
+- Status messages, like "started" or "dictionary loaded in 420 ms", use `console.debug`. Chrome shows
+  them only when the Console's **Verbose** level is on.
+- `console.warn` is only for real failures, like the dictionary not loading. Never log once per caption
+  line.
+
 ## Settings popup
 
 The settings, options and defaults are in `CLAUDE.md`. (Decided)
@@ -241,6 +251,10 @@ src/popup/                         popup.html, popup.ts, popup.css
 src/shared/settings.ts             types, defaults, get, set, subscribe
 tests/
 ```
+
+The logger lives in `src/shared/log.ts`. Give `tests/` and the build scripts their own tsconfig with
+Node types, and keep `src/` on Chrome types only, so browser code can't use `process` or `Buffer` by
+mistake.
 
 Content styles live in `player-styles.ts`, so there's no `styles.css`. `NOTICE` also lists the
 packages kuromoji brings along that end up in the bundle.
