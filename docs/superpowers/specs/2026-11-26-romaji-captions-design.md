@@ -31,6 +31,11 @@ small codebase they can read and change. It's for personal use, with the source 
 
 **Proposed:** Chrome's own video-only PiP and `youtube-nocookie.com` embeds are out too.
 
+**Possible v2 (decided to wait):** other video sites, each switched on per site by the owner and off by
+default. Chrome's optional site access would let the extension ask for a site only when it's switched
+on, so it doesn't run anywhere else. Each site needs its own caption code, and this adds the `scripting`
+permission.
+
 ## What would make it a failure
 
 - It breaks YouTube's player, or fills the console with errors.
