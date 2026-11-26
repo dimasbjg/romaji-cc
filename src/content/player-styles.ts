@@ -1,6 +1,5 @@
+import { ROMAJI_COLOR } from "./romaji-look";
 import { OUR_CLASSES } from "./youtube-selectors";
-
-const ROMAJI_COLOR = "#FFE680";
 
 const CSS = `
 .${OUR_CLASSES.romajiLine} { display: block; }
