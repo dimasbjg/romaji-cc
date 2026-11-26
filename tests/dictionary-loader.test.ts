@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import Tokenizer from "kuromoji/src/Tokenizer";
 import { afterEach, expect, it, vi } from "vitest";
 import { FetchDictionaryLoader } from "../src/romaji/dictionary-loader";
@@ -36,4 +37,18 @@ it("fetches and unzips every dictionary file from the extension", async () => {
 it("reports a missing file by name", async () => {
   stubFetch("cc.dat.gz");
   await expect(load(new FetchDictionaryLoader(BASE_URL))).rejects.toThrow("cc.dat.gz");
+});
+
+it("reports a broken dictionary file instead of throwing out of reach", async () => {
+  const unhandled = vi.fn();
+  process.on("unhandledRejection", unhandled);
+  vi.stubGlobal("fetch", async (url: string) => {
+    const file = url.slice(BASE_URL.length);
+    if (file === "base.dat.gz") return new Response(gzipSync(Buffer.from([1, 2, 3])));
+    return new Response(readFileSync(`node_modules/kuromoji/dict/${file}`));
+  });
+  await expect(load(new FetchDictionaryLoader(BASE_URL))).rejects.toThrow();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  process.off("unhandledRejection", unhandled);
+  expect(unhandled).not.toHaveBeenCalled();
 });

@@ -1,7 +1,7 @@
 import { isJapanese } from "../romaji/detect";
 import type { RomanizeOptions } from "../romaji/romaji-options";
 import { addPlayerStyles, removePlayerStyles } from "./player-styles";
-import { ensureRomajiLine, removeRomajiLines, romajiLineAfter, showRomaji } from "./romaji-line";
+import { ensureRomajiLine, refreshLook, removeRomajiLines, romajiLineAfter, showRomaji } from "./romaji-line";
 import { OUR_CLASSES, SELECTORS } from "./youtube-selectors";
 
 type RomanizeLine = (text: string, options: RomanizeOptions) => Promise<string>;
@@ -15,10 +15,11 @@ function isOurNode(node: Node): boolean {
   return element?.closest(OUR_NODES) != null;
 }
 
+// Removals always count: YouTube may remove our line, and it has to come back.
 function isOnlyOurChange(record: MutationRecord): boolean {
   if (isOurNode(record.target)) return true;
-  const changed = [...record.addedNodes, ...record.removedNodes];
-  return record.type === "childList" && changed.length > 0 && changed.every(isOurNode);
+  const added = [...record.addedNodes];
+  return record.type === "childList" && record.removedNodes.length === 0 && added.length > 0 && added.every(isOurNode);
 }
 
 function removeStrayRomajiLines(player: HTMLElement): void {
@@ -62,6 +63,7 @@ export function watchCaptions(player: HTMLElement, romanizeLine: RomanizeLine, o
       }
       const romajiLine = ensureRomajiLine(captionLine);
       if (romajiLine.getAttribute(SOURCE_ATTRIBUTE) !== text) romanizeInto(romajiLine, captionLine, text);
+      else refreshLook(romajiLine, captionLine);
     }
   };
 

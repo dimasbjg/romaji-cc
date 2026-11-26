@@ -170,3 +170,25 @@ it("copies the caption box look, in the romaji color at 85% size", async () => {
   );
   expect(segment.style.color).toBe(expectedColor.style.color);
 });
+
+it("brings back a romaji line that YouTube removed", async () => {
+  const player = makePlayer();
+  addCaptionWindow(player, ["こんにちは"]);
+  stop = watchCaptions(player, countingRomanizer(), OPTIONS);
+  await settle();
+  player.querySelector(".jr-romaji-line")!.remove();
+  await settle();
+  await settle();
+  expect(romajiTexts(player)).toEqual(["r:こんにちは"]);
+});
+
+it("follows a caption size change on the next player change, without new text", async () => {
+  const player = makePlayer();
+  const captions = addCaptionWindow(player, ["こんにちは"]);
+  stop = watchCaptions(player, countingRomanizer(), OPTIONS);
+  await settle();
+  captions.querySelector<HTMLElement>(".ytp-caption-segment")!.style.fontSize = "30px";
+  player.appendChild(player.ownerDocument.createElement("div"));
+  await settle();
+  expect(player.querySelector<HTMLElement>(".jr-romaji-segment")!.style.fontSize).toBe("25.5px");
+});

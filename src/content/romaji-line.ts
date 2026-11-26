@@ -19,17 +19,36 @@ export function ensureRomajiLine(captionLine: Element): HTMLElement {
   return line;
 }
 
-export function showRomaji(romajiLine: HTMLElement, captionLine: Element, romaji: string): void {
-  const segment = romajiLine.querySelector<HTMLElement>(`.${OUR_CLASSES.romajiSegment}`);
-  if (!segment) return;
+const COPIED_STYLE_ATTRIBUTE = "data-jr-copied-style";
+
+function romajiSegmentOf(romajiLine: HTMLElement): HTMLElement | null {
+  return romajiLine.querySelector<HTMLElement>(`.${OUR_CLASSES.romajiSegment}`);
+}
+
+function copyCaptionLook(segment: HTMLElement, captionLine: Element): void {
   const captionSegment = captionLine.querySelector<HTMLElement>(SELECTORS.captionSegment);
-  segment.setAttribute("style", captionSegment?.getAttribute("style") ?? "");
+  const captionStyle = captionSegment?.getAttribute("style") ?? "";
+  segment.setAttribute("style", captionStyle);
+  segment.setAttribute(COPIED_STYLE_ATTRIBUTE, captionStyle);
   segment.style.color = ROMAJI_COLOR;
   const captionSize = captionSegment?.style.fontSize ?? "";
   if (captionSize.endsWith("px")) {
     segment.style.fontSize = `${Number.parseFloat(captionSize) * ROMAJI_SIZE_RATIO}px`;
   }
+}
+
+export function showRomaji(romajiLine: HTMLElement, captionLine: Element, romaji: string): void {
+  const segment = romajiSegmentOf(romajiLine);
+  if (!segment) return;
+  copyCaptionLook(segment, captionLine);
   segment.textContent = romaji;
+}
+
+export function refreshLook(romajiLine: HTMLElement, captionLine: Element): void {
+  const segment = romajiSegmentOf(romajiLine);
+  if (!segment?.hasAttribute(COPIED_STYLE_ATTRIBUTE)) return;
+  const captionStyle = captionLine.querySelector(SELECTORS.captionSegment)?.getAttribute("style") ?? "";
+  if (segment.getAttribute(COPIED_STYLE_ATTRIBUTE) !== captionStyle) copyCaptionLook(segment, captionLine);
 }
 
 export function removeRomajiLines(root: Element): void {
