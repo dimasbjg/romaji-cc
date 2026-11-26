@@ -156,8 +156,8 @@ With word spacing off, remove the spaces between Japanese words and keep the one
 
 ### Known limits
 
-Wrong readings from the dictionary stay wrong: 何ですか becomes `nani desu ka`, and 一本 becomes
-`ichihon`.
+Wrong readings from the dictionary stay wrong: 何ですか becomes `nani desu ka`, 一本 becomes
+`ichihon`, and a lone 笑, as in `(笑)`, becomes the name `emi` instead of `warai`.
 
 ## Captions on the page
 

@@ -1,0 +1,43 @@
+import type { IpadicFeatures } from "kuromoji";
+import { kanaToRomaji } from "./kana-to-romaji";
+import type { RomanizeOptions } from "./romaji-options";
+import { tokenText } from "./token-kana";
+import { groupIntoWords, type Word } from "./word-spacing";
+
+function romanizeWordTokens(tokens: IpadicFeatures[], options: RomanizeOptions): string {
+  let romaji = "";
+  let pendingKana = "";
+  const flushKana = () => {
+    romaji += kanaToRomaji(pendingKana, options.style);
+    pendingKana = "";
+  };
+  for (const token of tokens) {
+    const text = tokenText(token);
+    if (text.kind === "raw") {
+      flushKana();
+      romaji += text.text;
+    } else {
+      pendingKana += options.style === "wapuro" ? text.written : text.spoken;
+    }
+  }
+  flushKana();
+  return romaji;
+}
+
+function needsSpaceBefore(word: Word, previous: Word, options: RomanizeOptions): boolean {
+  if (word.kind === "punctuation" && word.attaches === "before") return false;
+  if (previous.kind === "punctuation" && previous.attaches === "after") return false;
+  if (!options.wordSpacing && word.kind === "japanese" && previous.kind === "japanese") return false;
+  return true;
+}
+
+export function romanizeTokens(tokens: IpadicFeatures[], options: RomanizeOptions): string {
+  const words = groupIntoWords(tokens);
+  let line = "";
+  words.forEach((word, i) => {
+    const previous = words[i - 1];
+    if (previous && needsSpaceBefore(word, previous, options)) line += " ";
+    line += word.kind === "punctuation" ? word.text : romanizeWordTokens(word.tokens, options);
+  });
+  return line.trim();
+}
