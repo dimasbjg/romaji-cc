@@ -1,7 +1,9 @@
 import type { IpadicFeatures } from "kuromoji";
 import { kanaToRomaji } from "./kana-to-romaji";
+import { RomajiCache } from "./romaji-cache";
 import type { RomanizeOptions } from "./romaji-options";
 import { tokenText } from "./token-kana";
+import type { Tokenizer } from "./tokenizer";
 import { groupIntoWords, type Word } from "./word-spacing";
 
 function romanizeWordTokens(tokens: IpadicFeatures[], options: RomanizeOptions): string {
@@ -40,4 +42,20 @@ export function romanizeTokens(tokens: IpadicFeatures[], options: RomanizeOption
     line += word.kind === "punctuation" ? word.text : romanizeWordTokens(word.tokens, options);
   });
   return line.trim();
+}
+
+export function createLineRomanizer(
+  loadTokenizer: () => Promise<Tokenizer>,
+): (text: string, options: RomanizeOptions) => Promise<string> {
+  const cache = new RomajiCache();
+  return async (text, options) => {
+    const normalized = text.normalize("NFKC");
+    const key = `${options.style}|${options.wordSpacing}|${normalized}`;
+    const cached = cache.get(key);
+    if (cached !== undefined) return cached;
+    const tokenizer = await loadTokenizer();
+    const romaji = romanizeTokens(tokenizer.tokenize(normalized), options);
+    cache.set(key, romaji);
+    return romaji;
+  };
 }
