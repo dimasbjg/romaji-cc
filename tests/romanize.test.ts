@@ -68,6 +68,13 @@ describe("macron style with word spacing", () => {
     ["Hello, world!", "Hello, world!"],
     ["すげー", "sugē"],
     ["静かな人", "shizuka na hito"],
+    ["4月から", "4gatsu kara"],
+    ["2024年1月1日", "2024nen 1gatsu 1nichi"],
+    ["そうだね～", "sō da ne~"],
+    ["ありがとう～！", "arigatō~!"],
+    ["すごーい", "sugōi"],
+    ["やばーい", "yabāi"],
+    ["すげぇ", "sugē"],
   ])("punctuation and odd lines: %s", (text, expected) => {
     expect(romanize(text)).toBe(expected);
   });

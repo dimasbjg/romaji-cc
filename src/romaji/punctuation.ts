@@ -11,7 +11,7 @@ const ASCII_REPLACEMENTS: Record<string, string> = {
   "〜": "~",
 };
 
-const PUNCTUATION = new Set([..."。、「」『』【】・〜…‥", ...".,!?:;()[]\"'"]);
+const PUNCTUATION = new Set([..."。、「」『』【】・〜…‥", ...".,!?:;()[]\"'~"]);
 const OPENING = new Set([..."「『【([\""]);
 
 export function isPunctuation(char: string): boolean {

@@ -24,6 +24,14 @@ function isAllPunctuation(text: string): boolean {
   return text !== "" && [...text].every(isPunctuation);
 }
 
+function isOnlyLongVowelMarks(text: string): boolean {
+  return /^ー+$/.test(text);
+}
+
+function isSingleKana(text: string): boolean {
+  return /^[\p{Script=Hiragana}\p{Script=Katakana}]$/u.test(text);
+}
+
 function isJoiningParticle(token: IpadicFeatures): boolean {
   return (
     token.pos === "助詞" &&
@@ -35,6 +43,7 @@ function isJoiningParticle(token: IpadicFeatures): boolean {
 function attachesToWordBefore(token: IpadicFeatures, previous: IpadicFeatures): boolean {
   if (previous.pos === "接頭詞") return true;
   if (token.surface_form.startsWith("ー")) return true;
+  if (isOnlyLongVowelMarks(previous.surface_form) && isSingleKana(token.surface_form)) return true;
   if (token.pos_detail_1 === "接尾") return true;
   if (token.pos_detail_1 === "数" && previous.pos_detail_1 === "数") return true;
   if (token.pos === "名詞" && token.pos_detail_1 === "非自立" && token.surface_form === "ん") return true;

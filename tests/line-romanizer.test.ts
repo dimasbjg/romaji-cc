@@ -68,3 +68,12 @@ it("takes under 10 ms per line once the dictionary is loaded", async () => {
   const averageMs = (performance.now() - startedAt) / 200;
   expect(averageMs).toBeLessThan(10);
 });
+
+it.each([
+  ["😀😀😀テスト", "😀😀😀 tesuto"],
+  ["🎵🎵 歌って 🎵", "🎵🎵 utatte 🎵"],
+  ["テスト😀😀です", "tesuto 😀😀 desu"],
+])("keeps the Japanese around runs of emoji: %s", async (text, expected) => {
+  const romanizeLine = createLineRomanizer(loadRealTokenizer);
+  await expect(romanizeLine(text, macron)).resolves.toBe(expected);
+});

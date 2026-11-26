@@ -1,8 +1,10 @@
 import type { IpadicFeatures } from "kuromoji";
+import { applyContextReadings } from "./context-readings";
 import { kanaToRomaji } from "./kana-to-romaji";
 import { RomajiCache } from "./romaji-cache";
 import type { RomanizeOptions } from "./romaji-options";
 import { tokenText } from "./token-kana";
+import { tokenizeLine } from "./tokenize-line";
 import type { Tokenizer } from "./tokenizer";
 import { groupIntoWords, type Word } from "./word-spacing";
 
@@ -34,7 +36,7 @@ function needsSpaceBefore(word: Word, previous: Word, options: RomanizeOptions):
 }
 
 export function romanizeTokens(tokens: IpadicFeatures[], options: RomanizeOptions): string {
-  const words = groupIntoWords(tokens);
+  const words = groupIntoWords(applyContextReadings(tokens));
   let line = "";
   words.forEach((word, i) => {
     const previous = words[i - 1];
@@ -54,7 +56,7 @@ export function createLineRomanizer(
     const cached = cache.get(key);
     if (cached !== undefined) return cached;
     const tokenizer = await loadTokenizer();
-    const romaji = romanizeTokens(tokenizer.tokenize(normalized), options);
+    const romaji = romanizeTokens(tokenizeLine(tokenizer, normalized), options);
     cache.set(key, romaji);
     return romaji;
   };
