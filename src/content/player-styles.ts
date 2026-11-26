@@ -2,8 +2,8 @@ import { ROMAJI_COLOR } from "./romaji-look";
 import { OUR_CLASSES } from "./youtube-selectors";
 
 const CSS = `
-.${OUR_CLASSES.romajiLine} { display: block; }
-.${OUR_CLASSES.romajiSegment} { color: ${ROMAJI_COLOR}; }
+.${OUR_CLASSES.romajiLine} { display: block; white-space: nowrap; }
+.${OUR_CLASSES.romajiSegment} { color: ${ROMAJI_COLOR}; padding: 0 0.25em; }
 `;
 
 export function addPlayerStyles(player: HTMLElement): void {
