@@ -42,6 +42,12 @@ describe("npm run build", () => {
     expect(existsSync("dist/popup.css")).toBe(true);
   });
 
+  it("bundles our dictionary loader instead of kuromoji's XMLHttpRequest one", () => {
+    const content = readFileSync("dist/content.js", "utf8");
+    expect(content).not.toContain("XMLHttpRequest");
+    expect(content).toContain("DecompressionStream");
+  });
+
   it("empties dist before building", () => {
     expect(existsSync("dist/stale.txt")).toBe(false);
   });

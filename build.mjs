@@ -1,5 +1,6 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 import * as esbuild from "esbuild";
+import { kuromojiBrowserPlugin } from "./scripts/kuromoji-browser-plugin.mjs";
 import { copyStaticFile, watchStaticFiles } from "./scripts/static-files.mjs";
 
 const OUT_DIR = "dist";
@@ -15,6 +16,7 @@ const buildOptions = {
   platform: "browser",
   sourcemap: "linked",
   logLevel: "info",
+  plugins: [kuromojiBrowserPlugin()],
 };
 
 async function prepareOutDir() {
