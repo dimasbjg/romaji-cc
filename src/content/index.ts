@@ -13,6 +13,7 @@ async function loadDictionary() {
 }
 
 function start(): void {
+  logDebug(`started, version ${chrome.runtime.getManifest().version}`);
   const romanizeLine = createLineRomanizer(createTokenizerLoader(loadDictionary));
   let stopCaptions: (() => void) | undefined;
   watchForPlayer((player) => {

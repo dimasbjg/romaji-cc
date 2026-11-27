@@ -6,8 +6,15 @@ function readBuiltManifest() {
   return JSON.parse(readFileSync("dist/manifest.json", "utf8"));
 }
 
+function readSourceManifest() {
+  return JSON.parse(readFileSync("src/manifest.json", "utf8"));
+}
+
 describe("npm run build", () => {
+  let versionBeforeBuild: string;
+
   beforeAll(() => {
+    versionBeforeBuild = readSourceManifest().version;
     mkdirSync("dist", { recursive: true });
     writeFileSync("dist/stale.txt", "left over from an old build");
     execFileSync(process.execPath, ["build.mjs"], { stdio: "pipe", timeout: 60_000 });
@@ -46,6 +53,11 @@ describe("npm run build", () => {
     const content = readFileSync("dist/content.js", "utf8");
     expect(content).not.toContain("XMLHttpRequest");
     expect(content).toContain("DecompressionStream");
+  });
+
+  it("leaves the version alone without --bump, and copies it into dist", () => {
+    expect(readSourceManifest().version).toBe(versionBeforeBuild);
+    expect(readBuiltManifest().version).toBe(versionBeforeBuild);
   });
 
   it("empties dist before building", () => {

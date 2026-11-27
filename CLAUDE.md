@@ -17,13 +17,20 @@ WanaKana to turn kana into romaji.
 Needs Node 22.12 or later (see `.nvmrc`). On older Node, `npm test` stops and tells you what to do.
 
 - `npm install`
-- `npm run build`: build into `dist/`
-- `npm run watch`: rebuild on change
-- `npm test`: run the unit tests
+- `npm run build`: bump the patch version, then build into `dist/`
+- `npm run build:minor`: bump the minor version, start the patch over at 0, then build
+- `npm run watch`: rebuild on change, bumping the patch each time
+- `npm test`: run the unit tests (builds without bumping)
 - `npm run typecheck`
+
+The minor version is the milestone being worked on (milestone 3 is `0.3.x`). Run `npm run build:minor`
+when a new milestone starts. `1.0.0` is for when it's ready for other people. Commit the version change
+together with the work it came from.
 
 To try it in Chrome: open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and
 pick `dist/`. After each build, click the reload icon on the extension card and refresh the YouTube tab.
+The Console logs `[Romaji Captions] started, version X` (Verbose level), so you can check which build the
+tab is running.
 
 ## Rules
 
