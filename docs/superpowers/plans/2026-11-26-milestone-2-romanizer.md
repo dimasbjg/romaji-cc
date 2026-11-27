@@ -17,7 +17,7 @@
 
 **Tech Stack:** TypeScript 7 (strict), kuromoji 0.1.2 with `@types/kuromoji`, WanaKana 5.3.1, Vitest 5, Node 22.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, sections "Romanizer", "Logging" and "Files". Requirements are in `CLAUDE.md` ("Romanization rules", "Starter test cases"). Where the two disagree, the spec wins.
+**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, sections "Romanizer", "Logging" and "Files". Requirements are in `docs/requirements.md` ("Romanization rules", "Starter test cases"). Where the two disagree, the spec wins.
 
 ## Global Constraints
 
@@ -208,7 +208,7 @@ The wāpuro column uses `ー` as written. Task 3 gives wāpuro the reading spell
   - `punctuation.ts`: `toAsciiPunctuation(char: string): string`, `isPunctuation(char: string): boolean`, `attachesToNext(char: string): boolean`
 
 - [ ] **Step 1: Write the failing test.** Tokenize with the real dictionary in `beforeAll`, after `normalize("NFKC")`, and call `romanizeTokens`. Use tables with `it.each`.
-  - **Macron with spacing:** every row of the `CLAUDE.md` starter table, every row of the spec's "Extra romanizer tests", and these:
+  - **Macron with spacing:** every row of the `docs/requirements.md` starter table, every row of the spec's "Extra romanizer tests", and these:
 
 | Input | Expected |
 |---|---|

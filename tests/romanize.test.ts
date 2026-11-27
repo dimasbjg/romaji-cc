@@ -26,7 +26,7 @@ describe("macron style with word spacing", () => {
     ["思う", "omou"],
     ["ありがとうございます", "arigatō gozaimasu"],
     ["YouTubeを見る", "YouTube o miru"],
-  ])("CLAUDE.md starter: %s", (text, expected) => {
+  ])("requirements starter: %s", (text, expected) => {
     expect(romanize(text)).toBe(expected);
   });
 

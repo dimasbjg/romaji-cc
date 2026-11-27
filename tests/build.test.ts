@@ -6,8 +6,15 @@ function readBuiltManifest() {
   return JSON.parse(readFileSync("dist/manifest.json", "utf8"));
 }
 
+function readSourceManifest() {
+  return JSON.parse(readFileSync("src/manifest.json", "utf8"));
+}
+
 describe("npm run build", () => {
+  let versionBeforeBuild: string;
+
   beforeAll(() => {
+    versionBeforeBuild = readSourceManifest().version;
     mkdirSync("dist", { recursive: true });
     writeFileSync("dist/stale.txt", "left over from an old build");
     execFileSync(process.execPath, ["build.mjs"], { stdio: "pipe", timeout: 60_000 });
@@ -40,6 +47,22 @@ describe("npm run build", () => {
     expect(html).toContain('href="popup.css"');
     expect(existsSync("dist/popup.js")).toBe(true);
     expect(existsSync("dist/popup.css")).toBe(true);
+  });
+
+  it("bundles our dictionary loader instead of kuromoji's XMLHttpRequest one", () => {
+    const content = readFileSync("dist/content.js", "utf8");
+    expect(content).not.toContain("XMLHttpRequest");
+    expect(content).toContain("DecompressionStream");
+  });
+
+  it("leaves the version alone without --bump, and copies it into dist", () => {
+    expect(readSourceManifest().version).toBe(versionBeforeBuild);
+    expect(readBuiltManifest().version).toBe(versionBeforeBuild);
+  });
+
+  it("ships our license and the third-party notices", () => {
+    expect(readFileSync("dist/LICENSE", "utf8")).toContain("MIT License");
+    expect(readFileSync("dist/NOTICE", "utf8")).toContain("mecab-ipadic");
   });
 
   it("empties dist before building", () => {
