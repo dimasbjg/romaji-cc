@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript 7 in strict mode, esbuild 0.28, Vitest 5, Node 22 (Homebrew `node@22`, 22.23.4), Manifest V3. Runtime packages: kuromoji 0.1.2 and wanakana 5.3.1.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, with the requirements in `CLAUDE.md`. Where they disagree, the spec wins.
+**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, with the requirements in `docs/requirements.md`. Where they disagree, the spec wins.
 
 ## Global Constraints
 
@@ -186,7 +186,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 Only a person can do this. The implementer stops here and asks the owner.
 
-- [ ] **Step 1:** Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick `/Users/yuda/StudioProjects/romaji-cc/dist`.
+- [ ] **Step 1:** Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and pick the project's `dist/` folder.
   Expected: the card "Romaji Captions 0.1.0" shows up with no red **Errors** button.
 - [ ] **Step 2:** Click the extension's toolbar icon.
   Expected: a small popup that says "Romaji Captions".

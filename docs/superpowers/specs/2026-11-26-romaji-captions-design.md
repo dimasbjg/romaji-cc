@@ -1,11 +1,11 @@
 # Romaji Captions: design
 
-`CLAUDE.md` has the full requirements. This doc adds the decisions made since then. Where the two
+`docs/requirements.md` has the full requirements. This doc adds the decisions made since then. Where the two
 disagree, this doc wins.
 
 Labels used below:
 
-- **Decided**: the owner said so, in `CLAUDE.md` or in the design talk.
+- **Decided**: the owner said so, in `docs/requirements.md` or in the design talk.
 - **Proposed**: Claude's call. It becomes the plan once the owner approves this doc.
 - **Measured**: seen by running the packages in Node.
 - **To check**: not tested in Chrome yet.
@@ -20,7 +20,7 @@ small codebase they can read and change. It's for personal use, with the source 
 - Show romaji under the Japanese captions YouTube is already showing.
 - Work on watch pages (theater and fullscreen too), in `youtube.com/embed` players, and in the PiP
   window opened by the owner's `youtube-pip` extension.
-- Give the popup settings listed in `CLAUDE.md`, applied right away.
+- Give the popup settings listed in `docs/requirements.md`, applied right away.
 - Run fully in the browser, with no network requests of our own.
 
 ## Not goals (decided)
@@ -102,7 +102,7 @@ Closing signs at the start of such a run (`!`, `?`, `.`, `,`, `)`) belong to the
 
 ### From tokens to kana (proposed)
 
-`CLAUDE.md` uses kuromoji's `reading` and finds long vowels by spelling. kuromoji also gives a
+`docs/requirements.md` uses kuromoji's `reading` and finds long vowels by spelling. kuromoji also gives a
 `pronunciation`, which already knows 東京 is `トーキョー` and 思う is `オモウ`. So:
 
 1. Start from `reading`. With no reading, use the original text if it's kana (as katakana). Otherwise
@@ -138,7 +138,7 @@ Particles are `wa`, `e` and `o` in every style. `ee` from ネーサン is a long
 
 ### Word spacing (proposed)
 
-`CLAUDE.md` says to attach every 助動詞 (auxiliary), but its own tests expect `gakusei desu` and
+`docs/requirements.md` says to attach every 助動詞 (auxiliary), but its own tests expect `gakusei desu` and
 `arigatō gozaimasu`. These rules fit both. Attach a token to the word before it when it is:
 
 - a 助動詞 after a 動詞, 形容詞, 助動詞, or the 接続助詞 て/で (`mitemasu`). Forms of です, だ, ござる
@@ -177,7 +177,7 @@ Wrong readings from the dictionary stay wrong: 何ですか becomes `nani desu k
 - **No debounce.** **Measured:** splitting a line into words takes about 0.1 ms in Node. Timers can also
   be slow in a hidden tab, which is common when PiP is open. Don't use `requestAnimationFrame` either.
 - `romanizeLine` is async, so before writing the result, check that the line still has the same text.
-- The cache and Japanese detection follow `CLAUDE.md`.
+- The cache and Japanese detection follow `docs/requirements.md`.
 - **To check first in milestone 3:** the real caption DOM, and whether YouTube cuts off the added lines
   in rolling auto-generated captions. If it does, tell the owner what we see before picking a fix.
 
@@ -206,7 +206,7 @@ The owner asked for a tag on our console messages, so they're easy to find among
 
 ## Settings popup
 
-The settings, options and defaults are in `CLAUDE.md`. (Decided)
+The settings, options and defaults are in `docs/requirements.md`. (Decided)
 
 Layout (proposed):
 
@@ -264,14 +264,14 @@ packages kuromoji brings along that end up in the bundle.
 | # | What | Done when |
 |---|---|---|
 | 1 | Scaffold | `npm run build` gives a `dist/` that Chrome loads without errors |
-| 2 | Romanizer | `npm test` passes, with every row of the `CLAUDE.md` table |
+| 2 | Romanizer | `npm test` passes, with every row of the `docs/requirements.md` table |
 | 3 | Captions, with PiP | The caption and PiP checks below pass, and memory and stutter are measured |
 | 4 | Settings | Each setting changes a playing video right away, in PiP too |
 | 5 | Polish | Auto-generated captions, cache and embeds checked; README, LICENSE, NOTICE done |
 
 The code for embeds, the cache and fast caption updates can land earlier. Milestone 5 checks them.
 
-### Checks to add to the `CLAUDE.md` list
+### Checks to add to the `docs/requirements.md` list
 
 - Open PiP with Japanese captions on. Romaji shows under them.
 - With PiP open, browse in the main tab, switch to another tab, and let the next video start.
@@ -308,5 +308,5 @@ The code for embeds, the cache and fast caption updates can land earlier. Milest
 
 Exact types, how to swap the loader in esbuild, CSS details, the LRU code, and extra tests.
 
-Defaults used for the open questions in `CLAUDE.md`: the name is "Romaji Captions", and the style is
+Defaults used for the open questions in `docs/requirements.md`: the name is "Romaji Captions", and the style is
 Hepburn with macrons.

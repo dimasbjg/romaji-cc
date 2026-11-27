@@ -11,7 +11,7 @@
 
 **Tech Stack:** TypeScript, esbuild plugin, happy-dom (new dev dependency, for DOM tests only), Vitest, Chrome MV3.
 
-**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, sections "Loading the dictionary", "Captions on the page", "PiP", "Logging" and the milestone 3 row. Requirements are in `CLAUDE.md` ("YouTube caption DOM", "Manual test checklist").
+**Spec:** `docs/superpowers/specs/2026-11-26-romaji-captions-design.md`, sections "Loading the dictionary", "Captions on the page", "PiP", "Logging" and the milestone 3 row. Requirements are in `docs/requirements.md` ("YouTube caption DOM", "Manual test checklist").
 
 ## Global Constraints
 
