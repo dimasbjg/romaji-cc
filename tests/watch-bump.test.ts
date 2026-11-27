@@ -7,7 +7,7 @@ import { expect, it } from "vitest";
 const SETTLE_MS = 2500;
 
 function copyProjectTo(root: string) {
-  for (const path of ["build.mjs", "package.json", "package-lock.json", "src", "scripts"]) {
+  for (const path of ["build.mjs", "package.json", "package-lock.json", "LICENSE", "NOTICE", "src", "scripts"]) {
     cpSync(path, join(root, path), { recursive: true });
   }
   symlinkSync(resolve("node_modules"), join(root, "node_modules"));

@@ -8,7 +8,7 @@ import { bumpVersion } from "./scripts/version-bump.mjs";
 
 const OUT_DIR = "dist";
 const MANIFEST_FILE = "src/manifest.json";
-const STATIC_FILES = [MANIFEST_FILE, "src/popup/popup.html", "src/popup/popup.css"];
+const STATIC_FILES = [MANIFEST_FILE, "src/popup/popup.html", "src/popup/popup.css", "LICENSE", "NOTICE"];
 const DICTIONARY_DIR = "node_modules/kuromoji/dict";
 const BUMP_KINDS = ["patch", "minor"];
 

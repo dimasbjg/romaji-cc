@@ -60,6 +60,11 @@ describe("npm run build", () => {
     expect(readBuiltManifest().version).toBe(versionBeforeBuild);
   });
 
+  it("ships our license and the third-party notices", () => {
+    expect(readFileSync("dist/LICENSE", "utf8")).toContain("MIT License");
+    expect(readFileSync("dist/NOTICE", "utf8")).toContain("mecab-ipadic");
+  });
+
   it("empties dist before building", () => {
     expect(existsSync("dist/stale.txt")).toBe(false);
   });
