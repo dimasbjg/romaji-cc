@@ -1,4 +1,6 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { cp, mkdir, readFile, readdir, rm } from "node:fs/promises";
+import { join } from "node:path";
 import * as esbuild from "esbuild";
 import { kuromojiBrowserPlugin } from "./scripts/kuromoji-browser-plugin.mjs";
 import { copyStaticFile, watchStaticFiles } from "./scripts/static-files.mjs";
@@ -18,12 +20,24 @@ function bumpKindFromArgs() {
   return kind;
 }
 
+async function hashBuiltScripts() {
+  const hash = createHash("sha256");
+  const scripts = (await readdir(OUT_DIR)).filter((name) => name.endsWith(".js")).sort();
+  for (const script of scripts) hash.update(await readFile(join(OUT_DIR, script)));
+  return hash.digest("hex");
+}
+
 function versionBumpPlugin(kind) {
+  let bumpedScriptsHash;
   return {
     name: "version-bump",
     setup(build) {
       build.onEnd(async (result) => {
         if (result.errors.length > 0) return;
+        // The bump rewrites package.json, which esbuild watches. Skip the rebuild that causes, since its code is the same.
+        const scriptsHash = await hashBuiltScripts();
+        if (scriptsHash === bumpedScriptsHash) return;
+        bumpedScriptsHash = scriptsHash;
         const version = await bumpVersion(kind);
         await copyStaticFile(MANIFEST_FILE, OUT_DIR);
         console.log(`Version ${version}`);
